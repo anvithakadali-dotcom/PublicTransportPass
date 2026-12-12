@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sai Anvitha Kadali - Resume</title>
+
+<link rel="stylesheet" href="resume.css">
+
+<style>
+.resume-container {
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+.resume-container h2 {
+    color: #087653;
+    margin: 22px 0 10px;
+    border-bottom: 2px solid #d5f5e9;
+    padding-bottom: 7px;
+}
+
+.resume-container input,
+.resume-container textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 5px 0 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.resume-container textarea {
+    min-height: 75px;
+    resize: vertical;
+}
+
+.resume-container label {
+    font-weight: bold;
+    display: block;
+    margin-top: 10px;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.buttons button,
+.buttons a {
+    background: #087653;
+    color: white;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 7px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+#status {
+    color: #087653;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+@media print {
+    header, .buttons, #status {
+        display: none !important;
+    }
+
+    body {
+        background: white;
+    }
+
+    .resume-container {
+        box-shadow: none;
+        margin: 0;
+    }
+
+    input, textarea {
+        border: none !important;
+        padding: 2px !important;
+        resize: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Sai Anvitha Kadali</h1>
+    <p>Computer Science and Engineering Student</p>
+    <p>USN: 1SP24CS080</p>
+</header>
+
+<div class="resume-container">
+
+    <h2>Personal Information</h2>
+
+    <label>Full Name</label>
+    <input id="name" value="Sai Anvitha Kadali">
+
+    <label>USN</label>
+    <input id="usn" value="1SP24CS080">
+
+    <label>Email</label>
+    <input id="email" type="email"
+    value="Anvithakadali@gmail.com">
+
+    <label>Phone Number</label>
+    <input id="phone" type="tel"
+    value="9916050599">
+
+    <h2>Career Objective</h2>
+
+    <textarea id="objective">To improve my technical knowledge and programming skills through continuous learning and practical experience. I aim to build innovative solutions and grow professionally through dedication and teamwork.</textarea>
+
+    <h2>Educational Qualification</h2>
+
+    <textarea id="education">Bachelor of Engineering (B.E.)
+Department: Computer Science and Engineering
+College: SEA College of Engineering and Technology
+Semester: 5th Semester</textarea>
+
+    <h2>Technical Skills</h2>
+
+    <textarea id="skills">HTML
+CSS
+JavaScript
+Python
+DBMS</textarea>
+
+    <h2>Academic Project</h2>
+
+    <textarea id="projects">Project Title: Public Transport Pass App
+
+A web-based application designed to simplify public transport pass application and management. It helps users access and manage their transport pass information conveniently.</textarea>
+
+    <h2>Strengths</h2>
+
+    <textarea id="strengths">Quick learner
+Teamwork and collaboration
+Problem-solving
+Time management
+Positive attitude</textarea>
+
+    <h2>Hobbies and Interests</h2>
+
+    <textarea id="hobbies">Reading
+Learning new technologies
+Exploring creative ideas</textarea>
+
+    <h2>Declaration</h2>
+
+    <p>
+        I hereby declare that the information provided above
+        is true and correct to the best of my knowledge.
+    </p>
+
+    <div class="buttons">
+        <button onclick="saveResume()">Save Changes</button>
+        <button onclick="window.print()">Print / Save PDF</button>
+        <a href="resume.html">Back to Team</a>
+    </div>
+
+    <p id="status"></p>
+
+</div>
+
+<footer>
+    <p>Public Transport Pass App | WT Lab Project</p>
+</footer>
+
+<script>
+
+const fields = [
+    "name",
+    "usn",
+    "email",
+    "phone",
+    "objective",
+    "education",
+    "skills",
+    "projects",
+    "strengths",
+    "hobbies"
+];
+
+function saveResume() {
+
+    let data = {};
+
+    fields.forEach(function(field) {
+        data[field] = document.getElementById(field).value;
+    });
+
+    localStorage.setItem("studentResume_anvitha",
+                         JSON.stringify(data));
+
+    document.getElementById("status").innerText =
+        "Resume saved successfully!";
+}
+
+function loadResume() {
+
+    let saved = localStorage.getItem("studentResume_anvitha");
+
+    if (saved) {
+
+        let data = JSON.parse(saved);
+
+        fields.forEach(function(field) {
+            if (data[field] !== undefined) {
+                document.getElementById(field).value =
+                    data[field];
+            }
+        });
+    }
+}
+
+loadResume();
+
+</script>
+
+</body>
+<p style="text-align:center; margin:20px;">
+    <a href="biodata.html">View Team Bio-data</a> |
+    <a href="resume.html">Back to Resumes</a>
+</p>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sanjay - Editable Bio-data</title>
+<link rel="stylesheet" href="resume.css">
+<style>
+.biodata {
+    max-width:700px;
+    margin:30px auto;
+    padding:25px;
+    background:white;
+    border-radius:15px;
+    box-shadow:0 4px 15px #0002;
+}
+h2 {text-align:center;color:#16804a;}
+label {display:block;margin-top:15px;font-weight:bold;}
+input,textarea {
+    width:100%;
+    padding:11px;
+    margin-top:6px;
+    border:1px solid #ccc;
+    border-radius:7px;
+    box-sizing:border-box;
+}
+textarea {min-height:65px;}
+button {
+    padding:12px 18px;
+    margin:15px 5px 0 0;
+    background:#16804a;
+    color:white;
+    border:0;
+    border-radius:7px;
+    cursor:pointer;
+}
+@media print {
+    button,.navigation {display:none;}
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Public Transport Pass App</h1>
+<p>Personal Bio-data</p>
+</header>
+
+<div class="biodata">
+<h2>Sanjay Derio</h2>
+
+<label>Name</label>
+<input id="name">
+
+<label>USN</label>
+<input id="usn">
+
+<label>College</label>
+<input id="college">
+
+<label>Department</label>
+<input id="department">
+
+<label>Semester</label>
+<input id="semester">
+
+<label>Email</label>
+<input id="email">
+
+<label>Phone</label>
+<input id="phone">
+
+<label>Technical Skills</label>
+<textarea id="skills"></textarea>
+
+<label>Project</label>
+<input id="project">
+
+<label>Hobbies</label>
+<textarea id="hobbies"></textarea>
+
+<button onclick="saveData()">Save Changes</button>
+<button onclick="window.print()">Print / Save PDF</button>
+
+<div class="navigation">
+<a href="biodata.html">Back to Team Bio-data</a> |
+<a href="resume.html">View Team Resumes</a>
+</div>
+</div>
+
+<script>
+const fields = [
+"name","usn","college","department","semester",
+"email","phone","skills","project","hobbies"
+];
+
+const defaults = {
+name:"Sanjay Derio",
+usn:"1SP24CS078",
+college:"SEA College of Engineering and Technology",
+department:"Computer Science and Engineering",
+semester:"5th Semester",
+email:"",
+phone:"",
+skills:"",
+project:"Public Transport Pass App",
+hobbies:""
+};
+
+function loadData(){
+const saved=JSON.parse(localStorage.getItem("sanjayBiodata")||"{}");
+fields.forEach(field=>{
+document.getElementById(field).value =
+saved[field] ?? defaults[field];
+});
+}
+
+function saveData(){
+const data={};
+fields.forEach(field=>{
+data[field]=document.getElementById(field).value;
+});
+localStorage.setItem("sanjayBiodata",JSON.stringify(data));
+alert("Sanjay's Bio-data saved successfully!");
+}
+
+loadData();
+</script>
+
+</body>
+</html>

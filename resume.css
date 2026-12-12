@@ -1,0 +1,140 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f1f8f5;
+    color: #263b32;
+}
+
+header {
+    background: linear-gradient(135deg, #075e43, #16a085);
+    color: white;
+    text-align: center;
+    padding: 45px 20px;
+}
+
+header h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 17px;
+}
+
+.team {
+    padding: 55px 20px;
+    text-align: center;
+}
+
+.team h2 {
+    font-size: 28px;
+    margin-bottom: 35px;
+    color: #087653;
+}
+
+.cards {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    width: 280px;
+    padding: 30px 20px;
+    border-radius: 15px;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+.profile {
+    width: 85px;
+    height: 85px;
+    margin: auto;
+    border-radius: 50%;
+    background: #d5f5e9;
+    color: #087653;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.card h3 {
+    margin-top: 20px;
+    margin-bottom: 10px;
+    font-size: 19px;
+}
+
+.card p {
+    color: #687b72;
+    margin-bottom: 25px;
+}
+
+.card a {
+    display: inline-block;
+    background: #087653;
+    color: white;
+    padding: 11px 22px;
+    border-radius: 7px;
+    text-decoration: none;
+}
+
+.card a:hover {
+    background: #064d38;
+}
+
+footer {
+    background: #075e43;
+    color: white;
+    text-align: center;
+    padding: 18px;
+    margin-top: 40px;
+}
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 25px;
+    }
+
+    .team {
+        padding: 35px 15px;
+    }
+
+    .card {
+        width: 100%;
+        max-width: 320px;
+    }
+}
+.main-nav {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 18px;
+    flex-wrap: wrap;
+}
+
+.main-nav a {
+    text-decoration: none;
+    background: #16804a;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.main-nav a:hover {
+    background: #105d35;
+}
